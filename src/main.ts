@@ -5,6 +5,9 @@ import {
   Color,
   Vector,
   DisplayMode,
+  FontUnit,
+  TextAlign,
+  BaseAlign,
 } from 'excalibur';
 
 const game = new Engine({
@@ -15,25 +18,24 @@ const game = new Engine({
   backgroundColor: Color.fromHex('#1a1a1a'),
 });
 
-const hello = new Label({
-  text: 'Hello World',
-  
-  pos: new Vector(400, 300),
-  
-  font: new Font({
-    family: 'Arial, sans-serif',
-    size: 48,
-    unit: 'px',
+async function start_game() {
+  const hello = new Label({
+    text: 'Hello World',
+    pos: new Vector(400, 300),
+    font: new Font({
+      family: 'Arial, sans-serif',
+      size: 48,
+      unit: FontUnit.Px,
+      textAlign: TextAlign.Center,
+      baseAlign: BaseAlign.Middle,
+    }),
     color: Color.White,
-    textAlign: 'center',
-    baseAlign: 'middle',
-  }),
-  
-  anchor: new Vector(0.5, 0.5),
-});
+    anchor: new Vector(0.5, 0.5),
+  });
 
-game.add(hello);
-
-game.start().then(() => {
+  game.add(hello);
+  await game.start();
   console.log('✅ Excalibur sandbox started');
-});
+}
+
+start_game();
