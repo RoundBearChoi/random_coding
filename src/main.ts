@@ -8,10 +8,10 @@ import {
 } from 'excalibur';
 
 const game = new Engine({
-  width: 800,
-  height: 600,
+  width: 1280,
+  height: 720,
   canvasElementId: 'game',
-  displayMode: DisplayMode.FitScreen,
+  displayMode: DisplayMode.Fixed,
   backgroundColor: Color.fromHex('#1a1a1a'),
 });
 
