@@ -35,5 +35,5 @@ const hello = new Label({
 game.add(hello);
 
 game.start().then(() => {
-  console.log('Excalibur sandbox started');
+  console.log('✅ Excalibur sandbox started');
 });
